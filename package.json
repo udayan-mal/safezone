@@ -1,0 +1,9 @@
+{
+  "name": "safezone-workspace",
+  "private": true,
+  "scripts": {
+    "start:all": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/start-all.ps1",
+    "status:all": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/status-all.ps1",
+    "stop:all": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/stop-all.ps1"
+  }
+}

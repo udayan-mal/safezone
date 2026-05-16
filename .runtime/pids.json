@@ -1,0 +1,30 @@
+﻿{
+    "startedAt":  "2026-05-16T21:45:01.1993833+05:30",
+    "root":  "C:\\workspace\\experiments\\SafeZone",
+    "services":  [
+                     {
+                         "name":  "backend",
+                         "pid":  10852,
+                         "cwd":  "C:\\workspace\\experiments\\SafeZone\\backend",
+                         "outLog":  "C:\\workspace\\experiments\\SafeZone\\.runtime\\logs\\backend-20260516-214413.out.log",
+                         "errLog":  "C:\\workspace\\experiments\\SafeZone\\.runtime\\logs\\backend-20260516-214413.err.log",
+                         "command":  "npm run dev"
+                     },
+                     {
+                         "name":  "mobile",
+                         "pid":  20072,
+                         "cwd":  "C:\\workspace\\experiments\\SafeZone\\mobile-app",
+                         "outLog":  "C:\\workspace\\experiments\\SafeZone\\.runtime\\logs\\mobile-20260516-214413.out.log",
+                         "errLog":  "C:\\workspace\\experiments\\SafeZone\\.runtime\\logs\\mobile-20260516-214413.err.log",
+                         "command":  "$env:CI=1; npx expo start -c --port 19002"
+                     },
+                     {
+                         "name":  "web",
+                         "pid":  21168,
+                         "cwd":  "C:\\workspace\\experiments\\SafeZone\\web-dashboard",
+                         "outLog":  "C:\\workspace\\experiments\\SafeZone\\.runtime\\logs\\web-20260516-214413.out.log",
+                         "errLog":  "C:\\workspace\\experiments\\SafeZone\\.runtime\\logs\\web-20260516-214413.err.log",
+                         "command":  "npm run dev -- --port 5173 --host 0.0.0.0"
+                     }
+                 ]
+}

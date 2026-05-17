@@ -20,18 +20,19 @@ export const AuthProvider = ({ children }) => {
       if (stored && stored.token) {
         setUserToken(stored.token);
         setUser(stored.user || null);
-        try {
-          // start background location when logged in
-          await bgLocation.startBackgroundLocation();
-          // init socket on restore
-          const socket = initSocket(stored.token);
-          socket.on && socket.on('violation', (payload) => {
-            const v = payload.violation || payload;
-            showAlert({ title: 'Nearby Violation', body: v.message || 'Possible unsafe mobile usage detected', safetyTips: ['Stop using your phone', 'Move to a safe location'] });
-          });
-        } catch (err) {
-          console.warn('BG start failed', err.message);
-        }
+        // Do not block app rendering on background permission/task startup.
+        Promise.resolve().then(async () => {
+          try {
+            await bgLocation.startBackgroundLocation();
+            const socket = initSocket(stored.token);
+            socket.on && socket.on('violation', (payload) => {
+              const v = payload.violation || payload;
+              showAlert({ title: 'Nearby Violation', body: v.message || 'Possible unsafe mobile usage detected', safetyTips: ['Stop using your phone', 'Move to a safe location'] });
+            });
+          } catch (err) {
+            console.warn('BG start failed', err.message);
+          }
+        });
       }
       setLoading(false);
     };
